@@ -3,7 +3,7 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "/happy-new-year%20(1).html"
+      "destination": "/happy-new-year%20%281%29.html"
     },
     {
       "source": "/public/:path*",
