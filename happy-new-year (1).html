@@ -1,0 +1,591 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title> For You Aashika </title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Anton&family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,500;0,800;1,500&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;font-family:'Special Elite',monospace}
+body{background:radial-gradient(circle at 50% 40%,#b0344d,#8e1c35 70%);display:grid;place-items:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.pt{position:absolute;top:-30px;border-radius:70% 0 70% 0;background:#ffc9d8;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(540deg)}}
+#stage{width:min(90vw,118dvh);perspective:1800px;margin:0}
+#book{position:relative;aspect-ratio:1.72;container-type:inline-size;border-radius:8px;box-shadow:0 20px 50px #0006}
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;container-type:inline-size}.L{left:0;border-radius:8px 0 0 8px;transform-origin:right}.R{right:0;border-radius:0 8px 8px 0;transform-origin:left}
+.half::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 85%,#0003)}.R::after{background:linear-gradient(270deg,transparent 85%,#0003)}
+.fwd .L{animation:tl .6s ease-out}.bwd .R{animation:tr .6s ease-out}
+@keyframes tl{from{transform:rotateY(-90deg);filter:brightness(.7)}}@keyframes tr{from{transform:rotateY(90deg);filter:brightness(.7)}}
+.a{position:absolute}.im{background:linear-gradient(#a9d8f0 0 58%,#86c443 58% 82%,#5d9e2f 82%);border-radius:3%}
+.pol{position:absolute;background:#fff;padding:3cqw 3cqw 3cqw;box-shadow:0 2px 6px #0005}.pol .im{width:100%;height:100%;border-radius:0}
+.an{font-family:Anton,Impact,sans-serif;text-transform:uppercase;line-height:.95}.pf{font-family:'Playfair Display',serif}.gv{font-family:'Great Vibes',cursive}.ds{font-family:'Dancing Script',cursive}.pm{font-family:'Permanent Marker',cursive}
+.letter-page{--fs:clamp(13px,4.2cqw,26px);--lh:calc(var(--fs) * 1.35);position:absolute;inset:0;overflow:hidden;padding:var(--lh) 5.5cqw 0;background-color:#f5ead2;color:#4b3b39;font:500 var(--fs)/var(--lh) 'Caveat',cursive;white-space:pre-wrap;overflow-wrap:anywhere;
+  /* rule sits on the text baseline (.33em below line middle for Caveat) */
+  --base:calc(var(--lh) / 2 + var(--fs) * .33);
+  background-image:linear-gradient(to bottom,transparent var(--base),#d8cbb1 var(--base),#d8cbb1 calc(var(--base) + 1px),transparent calc(var(--base) + 1px));
+  background-size:calc(100% - 8cqw) var(--lh);background-position:50% 0;background-repeat:repeat-y}
+@supports (width:round(1.5px,1px)){.letter-page{--lh:round(calc(var(--fs) * 1.35),1px)}}
+.letter-content:empty::before{content:"Begin writing with your fountain pen...";color:#827d79;font-style:italic}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.memory-number{left:0;top:0;width:17%;height:100%;display:flex;align-items:center;font-size:clamp(44px,17cqw,90px);line-height:.9;color:#6e1226;-webkit-text-stroke:1.5px #e6b3bb}
+.memory-copy{position:absolute;left:19%;top:0;width:43%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden}
+.memory-title{display:block;color:#6e1226;font-size:clamp(11px,3.2cqw,17px);line-height:1.02;text-wrap:balance}
+.memory-description{display:block;color:#34302f;font:clamp(9px,2.2cqw,12px)/1.12 'Special Elite',monospace}
+.memory-photo{box-sizing:border-box}
+
+.video-strip-frame{overflow:hidden;background:#111;border:2px solid #090909;border-radius:4px;padding:2% 3%;box-sizing:border-box;container-type:size}
+.video-reel-track{display:flex;flex-direction:column;width:100%;height:200%;animation:video-reel-down 18s linear infinite}
+.video-reel-set{display:flex;flex:0 0 50%;flex-direction:column;gap:3%;padding-block:1.5cqh;box-sizing:border-box;width:100%;height:50%;min-height:0}
+.video-reel-slot{position:relative;flex:1;min-height:0;overflow:hidden;background:#090909}
+.video-reel-slot video{display:block;width:100%;height:100%;object-fit:cover}
+.video-square-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.video-square-rail{position:absolute;top:0;bottom:0;width:8%;overflow:hidden}
+.video-square-track{display:flex;flex-direction:column;width:100%;height:200%;animation:video-square-rise 18s linear infinite}
+.video-square-set{display:grid;flex:0 0 50%;grid-template-rows:repeat(27,minmax(0,1fr));align-items:center;justify-items:center;width:100%;height:50%}
+.video-square{display:block;width:6px;height:40%;border-radius:1px;background:#fff;box-shadow:0 0 4px #fff9}
+.rotated-memory-video{position:absolute;left:50%;top:50%;width:16cqw;height:42cqw;object-fit:cover;transform:translate(-50%,-50%) rotate(-90deg)}
+.heart-tile{overflow:hidden;border:2px solid #fff;border-radius:3px;background:#090909}
+.heart-tile>.im{position:absolute;inset:0}
+.heart-tile-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(2.2);transform-origin:center}
+.heart-tile-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.cherish-small-video{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes video-reel-down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@keyframes video-square-rise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.video-reel-track,.video-square-track{animation:none}.video-reel-track{transform:none}}
+
+.half>div[style^="background:#d0121e"]>h2.an{width:88%;font-size:clamp(24px,9.5cqw,42px)!important;line-height:.96;text-wrap:balance}
+.half>div[style^="background:#d0121e"]>.a[style*="right:5%;top:34%"]{width:53%!important;height:56%!important;border-width:1.5cqw!important}
+.half>div[style^="background:#d0121e"]>.pm[style*="left:6%;top:36%"]{padding:.5cqw 2cqw!important;font-size:clamp(14px,4.2cqw,20px)!important;line-height:1.1}
+.half>div[style^="background:#d0121e"]>.pm[style*="left:6%;top:70%"]{width:35%!important;font-size:clamp(14px,4.2cqw,20px)!important;line-height:1.1}
+.half>div[style^="background:#d0121e"]>p.a{font-size:clamp(12px,3.2cqw,16px)!important;line-height:1.4}
+.half>div[style^="background:#d0121e"]>.a[style*="right:0;bottom:0;width:30%"]{width:27%;padding:6% 5%;font-size:clamp(11px,3cqw,14px)!important;line-height:1.2}
+
+.half>div[style^="background:#16204a"]>.a[style*="left:30%;top:6%"]{height:58%!important}
+.half>div[style^="background:#16204a"]>.pm[style*="left:30%;top:68%"]{width:64%!important;font-size:clamp(14px,4cqw,19px)!important;line-height:1.15;text-shadow:0 1px 3px #000}
+
+.half>div[style^="background:repeating-linear-gradient(90deg,#4b5640"]>.pol[style*="top:30%"],
+.half>div[style^="background:repeating-linear-gradient(90deg,#4b5640"]>.pol[style*="top:27%"]{width:27%!important;height:24%!important}
+.half>div[style^="background:repeating-linear-gradient(90deg,#4b5640"]>.pol[style*="top:30%"]{left:8%!important;top:28%!important}
+.half>div[style^="background:repeating-linear-gradient(90deg,#4b5640"]>.pol[style*="top:27%"]{left:42%!important;top:28%!important}
+.half>div[style^="background:repeating-linear-gradient(90deg,#4b5640"]>.pol[style*="top:60%"]{left:8%!important;top:57%!important;width:27%!important;height:24%!important}
+.half>div[style^="background:repeating-linear-gradient(90deg,#4b5640"]>.pol[style*="top:58%"]{left:42%!important;top:57%!important;width:27%!important;height:24%!important}
+.half>div[style^="background:repeating-linear-gradient(90deg,#4b5640"]>.a[style*="left:76%;top:35%"]{width:21%!important;font-size:clamp(11px,2.4cqw,13px)!important;line-height:1.35}
+.half>div[style^="background:repeating-linear-gradient(90deg,#4b5640"]>.a[style*="left:5%;top:70%"]{left:76%!important;top:72%!important;width:12%!important}
+.half>div[style^="background:repeating-linear-gradient(90deg,#4b5640"]>.gv[style*="left:14%;bottom:-3%"]{left:9%!important;bottom:2%!important;font-size:clamp(28px,13cqw,54px)!important}
+
+.half>div[style^="background:repeating-linear-gradient(90deg,#f6e27c"]>h2{font-size:clamp(19px,6.6cqw,30px)!important;line-height:1.1}
+.half>div[style^="background:repeating-linear-gradient(90deg,#f6e27c"]>p{font-size:clamp(12px,4cqw,18px)!important;line-height:1.3}
+@media(max-width:600px){
+  .half>div[style^="background:repeating-linear-gradient(90deg,#f6e27c"]>h2{font-size:clamp(9px,6cqw,14px)!important}
+  .half>div[style^="background:repeating-linear-gradient(90deg,#f6e27c"]>p{top:45%!important;font-size:clamp(7px,4cqw,10px)!important;line-height:1.15}
+}
+
+/* Adjust note font sizes and spacing in these rules. */
+#book .half>div[style*="background-image:linear-gradient(transparent 95%"]{background-image:none!important}
+#book .half>div[style*="background-image:linear-gradient(transparent 95%"]{padding:5%!important}
+#book .half>div[style*="background-image:linear-gradient(transparent 95%"]>.an{font-size:clamp(8px,5.2cqw,26px)!important;line-height:.95!important;letter-spacing:-.04em!important;margin:0 0 2%!important;text-wrap:balance}
+#book .half>div[style*="background-image:linear-gradient(transparent 95%"]>div[style*="Playfair Display"]{font:clamp(3.5px,3.2cqw,13px)/1.1 'Playfair Display',serif!important;letter-spacing:-.02em;word-spacing:-.025em;overflow-wrap:break-word}
+</style></head><body><div id="petals"></div><div id="stage"><div id="book"></div></div>
+<script>const blank='<div class="a" style="inset:0;background:#fff"></div>';
+const heart='';
+const spreads=Array.from({length:9},()=>[blank,blank]).concat([['END']]);
+const bk=document.getElementById('book');let cur=0,lock=0;
+function draw(dir){const spread=spreads[cur];bk.className=dir;
+ if(spread[0]==='END'){bk.innerHTML=`<div class="half L">${blank}</div><div class="half R">${blank}</div>`}
+ else{bk.innerHTML=`<div class="half L">${spread[0]}</div><div class="half R">${spread[1]}</div>`} }
+function mv(direction){if(lock)return;const next=cur+direction;if(next<0||next>=spreads.length)return;lock=1;setTimeout(()=>lock=0,650);cur=next;draw(direction>0?'fwd':'bwd')}
+addEventListener('keydown',event=>{if(event.key==='ArrowRight')mv(1);if(event.key==='ArrowLeft')mv(-1)});
+const petals=document.getElementById('petals');for(let i=0;i<28;i++){const petal=document.createElement('i');petal.className='pt';const size=8+i%4*5;petal.style.cssText=`left:${i*37%100}%;width:${size}px;height:${size}px;animation-duration:${9+i%6*2}s;animation-delay:-${i*.9}s`;petals.appendChild(petal)}
+draw('');
+</script><script>/* WRITE YOUR MESSAGE BETWEEN THE TWO BACKTICKS BELOW.
+   It can be as long as you like: it flows onto new pages automatically.
+   Press Enter for a new line, twice for a blank line between paragraphs.
+   Don't use the backtick character ` or ${ inside the message. */
+window.FLIPBOOK_MESSAGE = `Kya Ho Gaya Hai mujhe 🫠
+Pahle to mai kabhi aisa nahi tha🫠
+
+Itni bechaini kyu hai🫠
+Kyun itna darta hun tumhare liye 🫠
+
+Kaise bhulun vo pehli mulaqaat, tum mujhse nazrein nahi mila paye, tum itna dare hue the , vo tumhara jhikhkana tumhari ankhon mai saaf dikh raha tha, vo tumhari hathon ki kampan jiski vajah se tumhare hathon mai se tumhare rumal aur phone ka girna, mai samjhta hun ye sab hona jayaz hai , sach batau to tumse jyada mai nervous tha, meri dil ki dhadkan bahut tez thi, par maine vo cheej apne chahre par nahi dikhne di, kyonki mai janta tha agar hum dono ko pata lag gaya ki hum dono hi jhijhak rahe hain to hum aage baat nahi kar pate na hi ache se ghoom paate, 🫠
+
+Par mai bhi blank tha yar starting ke kuch minutes, fir uttam kumar ke poster dekhkar tumne  bare mai pucha ki kya mai janta hun use , maine na mai sar hilaya par mai use janta tha uske bare mai , par tunhare saamne pura blank tha maine turant mana kar Diya fir baad mai dhyan aaya par maine dubara nahi bataya tumhe 😭😭😭
+
+Bahut badal gaya hun mai un do dino ke baad 🫠
+Aaj bhi kisi gali ka nukkad dikhta hai 
+To man karta hai wahan tumhara intezar karun 🫠
+
+Vo Galiyon mai tumhare sath ghumna fir ruk kar kuch khana 🫠
+
+Tumhare sath rasta khojna, us time pareshani thi par mujhe to bs tumhare sath bahut acha lag raha tha 🫠
+
+Fir vo halki barish ki shuruaat, uske baad mera aur tumhara ek sath ek chatte ki neeche chalna 🫠
+
+Tum bahut dheere se bol rahe the, to usko sunne ke liye tumhare aage jhukna aur apne kan ko tumhare gaal ke paas lana 🫠
+
+Fir tumhare sath sondesh try karna 🫠
+
+Tumhare sath kuch bhi atpati batein karna, Sadak par chalte chalte aas paas ki cheejon ke bare mai poochna 
+Sach batau, to mai blank hi tha vaise Varna main bahut kuch socha tha ki tumse bahut sari baatein karunga☹️, par nahi kar paya mai pata nahi kyu vo hesitation kahan se Aagayi tunhare saamne ☹️🫠
+
+Aur tumhare sath vo chaat papadi ki plate share karke khana ,🫠
+
+Fir uske baad der raat mai sath chalte chalte vapas aana🫶🫠
+
+Vo samay kisi heaven se kam nahi tha, ab bahut jyada hi mehosoos kar sakta hun mai 🫶🫠
+
+Humlog kuch nahi bhi bol rahe the tab bhi mujhe bahut jyada acha lag raha tha 🫶🫠
+
+Fir vo akhir mai khushi se alvida kahna is umeed mai ki hum kal bhi milenge 🫶🫠
+
+Fir apne hotel room par aakar bs pure din ke bare mai sochna 🫶  and itna acha din jane ke baad neend na aana, 🫠
+
+Fir mera tumhare liye vo pure din ka experience batate hue vn record karke bhejna 🫶🫠
+
+Fir gaana gake bhejna 🌼🫠
+
+Fir der raat tak apps pe tumhare kiye gift dhoondhna, par mujhe kuch pasand nahi aaya sach mai, to fir mai ye sochkar sone chala gaya ki offline khareed lunga pass ki local market se 🫠
+
+Aur subah, bina kisi alarm ke jaldi uthna,fir chatgpt se pass ki market ka poochna uski timing ye sab actual nahi aa rahi thi, mai shayad 9 baje nikla gaya ki dekh ke hi aajata hun fir i thought vaise bhi itni door aaya hun to sirf room mai rah kar kya karta, mai google maps se hatibagan gaya wahan sari shop closed thi , to mai apna mayus chehra latka kar vapas aagaya, 🫠
+
+Fir maine room mai aakar research start kar di ki timing kya hai hatibagan ke khulne ki , fir mere dimag mai aaya ki mai reception se bhi to puch sakta hun to maine unse poocha, unhone ne galat bataya unhone bola lagbhag 10:30 baje, fir mai dubara gaya is baar bhi sari shops band thi clothes and shoes wagerha ki bs khulna start ho gayi thi , to maine shopkeepers se pucha ki gift items ki shops kab khulti hain unhone kaha 12 baje, fir mai aur dukhi ho gaya ki utne baje to check out hai, to fir mera dimag mai kuch nahi aaya bs dukhi hokar vapas aa raha tha tab maine chocolate li, and mai jab do baar gaya tha to dono baar maine socha ki tumhare liye Lotus lelu, par fir meri overthinking ne mujhe rok liya ki mai kaise openly tumhe dun ya fir pack kaise karu , fir  agar de bhi dun to tum use kaise rakhogi ye sab soch kar maine nahi khareeda, 🫠
+
+Aur maine ek rose rakha tha bahut pahle hi apni ek notebook mai aane se pahle hi use sukhaya taki vo thoda asthetic lage and tunhe vo mai letter ke sath dene ka man tha par vo bhi na kar saka, hesitation thi and overthinking kar li thi 😭 pata nahi kyun thi 🥲, isliye nahi de saka, abhi tak regret hai 🫠
+
+Fir mai hotel aaya to jaldi se nahaya, fir tunhare liye letter likha and pack kiya, aur sahi hua tum us din bag laye the un dadi maa ki kripa thi 🤓 , jab tumne raste mai bataya tha ki unhone bola tumhe ki bag le jao khali khali lag raha hai, kitni achi kismat hai meri, 🫠 agar tum bag nhi late to mai vo letter bhi nhi de pata himmat nhi Hoti, itna bhondhu hun mai 😭
+
+Fir tumhare sath ghumna, aur har waqt tumhara umbrella mere hath mai tha mujhe itna acha lag raha tha use carry karna 🫶😭
+
+
+Mai us time heaven feel kar raha tha, abhi bhi jab jab un palon ko yaad karta hun bahut acha lagta hai man karta hai mai aankh bande karun aur fir se usi kamre mai aajau aur fir tumse agle din dobara milun, 🫠
+
+Vo tumhara shahar galiyan, vo raat mai har jagah chamchamati light, vo raat ki bheed 🫶🫠
+
+Aur tumhara chehra mere dimag se nahi nikal raha,
+Shayad Kabhi na nikle 
+tumhe dekh kar ek alag sukoon mil raha tha 🫶🌼🫠
+
+Jab jab tumhara hath mera hath se galti se touch ho raha tha to us time ki vo thodi si awkwardness 😭🫠
+
+Aur jab hum road cross kar rahe the hum teeno to hum beech mai khade the wait kar rahe the ki jab vehicle nikal jayenge to Cross karenge tab tum thoda side khade hue the aur udhar se vehicle tumhare bilkul pass se nikal rahe the to I pulled your shoulder little bit toward jigyasa, vo sparsh , vo feeling jaise mai kisi chote bache ko protect kar raha hun 😭😭🫶
+
+Shayad ye cheej tumhe yaad bhi na ho 🫠 
+
+Tumhe azeeb lagega par jab vo 2-3 aunty log donation mangne aayi thi aur tumhe gher liya tha 😄, jigyasa ne bhi bola ki aage chalo aur maine bhi ki kyon khadi ho par tum bs ek masoom sa chahra lekar unki batein sun rahe the,  us samay meri najar tunhare chahre par padti hai vo chehra main kabhi nahi bhula sakta kitni masoomiyat thi us samay, tumhari ankhon ki vo sadgi aur vo kindness se bhari hui mere dil ko chu rahi thi , 🫶🥹😍
+Not in a filmy way, but for few minutes at that movement I was lost in your eyes 🫠
+
+Fir jhule ke time tum mere sath na baith sake uska mujhe halka sa dukh hua ya fir bahut jyada 😭😭 sorry mujhe sach mai bahut dukh hua tha 😔😔🫠 
+ par us time situation hi aisi thi 🫠
+
+Uske baad regret hua ki mai bhi bol deta ki mai to fattu hun 😭,kya fayda hua strong dikhane ka apne aap ko 🤧
+
+Ab se mujhe bhi jhulon se dar lagta hai us din ke Baad 🤧🫠, mai bhi darpok hun 🥹
+
+I was peak jealous from shubhajit at that movement 😭🤧 
+Mana ki ye choti cheej thi par 🥺🥹
+
+Fir vo aate samay barish jisne pura dimag kharab kar diya tha mera 🫠
+
+Matlab last time mai bs tumhare sath thodi der rahna chahta tha, baithta ya fir walk karte 🫠, haan ya fir feri se tum mujhe chorrne aate to mujhe itna jyada acha lagta mai bata nahi sakta 🫠, par nature ko manjoor hi nahi tha aisa kuch 😔🫠
+
+Ab kya kar sakte the 🫠
+
+Uske baad jab mai louta, maine Howrah bridge dekha uski laser lights, uske neeche ganga mai chalti feri sab kuch itna sundar lag raha tha, aur bs mera dimag kuch bhi process nahi kar pa raha tha ki sabkuch itni jaldi kaise nikal gaya matlab, maine jab station dekha to bs aisa laga ki jaise mai abhi 10 min pahle delhi se aaya hun aur ab vapas ja raha hun 🥲, sach mai mujhe bahut dukh ho raha tha,🤧
+Fir tumhari behen ka call aaya ki kya aashika tumhare sath mai hai? Maine kahan nahi vo to kab ki nikla gayi to mujhe thoda sa dar laga fir maine shubhajit ko message kara usne kahan haan maine use ghar ke bahar gali tak chorr diya tha tab jake thoda theek laga.😌
+
+ Fir jab mai train mai soya to neend nahi aayi to maine apni bahen ko sab kuch sunaya kyonki mujhe us time pe itna jyada akelepan lag raha tha, mujhe bilkul acha nahi lag raha tha aisa lag raha tha ki mujhe is time hotel mai hona chahiye tha 🫠
+
+Mera dimag sab kuch rewind kar raha tha , har ek moment sach mai 😭🫶
+
+mere dimag aur hriday mai to abhi bhi sari yaadein vaise ki vaisi ruki hain 😭
+Mujhe is hotel room ki itni yaad aa rahi thi jaise ki mai wahan varson se rah raha tha😭
+Aur wahan ki galiyon aur buses ki 😭
+
+Mai jab Delhi vapas aaya to bahut mayus tha ki jaise mai koi nayi jagah aa Chuka hun, pata hoke bhi ki yahan mera ghar hai mujhe bilkul bhi acha nahi lag raha tha 😭😭😭
+Apne hi shahar mai anjaan mehsoos karna 😭🥹, i am not lieing it's happened with me 🥹 
+
+Wahan mai tumhare alawa kisi ko nahi janta tha, fir bhi akelepan nahi laga bilkul bhi 😭🥹
+
+Mai kabhi bhool hi nahi sakta, Kabhi nahi 🫠
+Mujhe to har roj choti choti cheejon ke dekhar tumhare sath bitaye hue pal yaad aa jate hain, jaise ki mere kapde,  shoes , bag , pen pouch, mera phone, vo hair saloon jahan se mainee haircut karaya tha kyonki mai naye hair salon gaya tha bhaiya se puch ke kyonki mujhe dar tha ki mere hairs na kharab kar de vo 
+Ek din pahle kapde press karna and baki ka saman rakh ke bag pack karna aur us bag ki taraf raat bhar dekhna ki vo bag ab mere sath ek din baad kolkata hoga 🥹😭
+Aur haan ek din pahle Chetan se bag lene jana itna excitement thi mai sirf bag lene gaya tha itni door 🥹
+Aur jab college gaya tha to use loutane ka man nahi kar raha tha vo bag 😭🥹
+Aur usse pahle papa aur bahen ke bare mai sochna vo ek din pahle hi bol rahe the ki ache se jaiyo dhyan rakhio wagerha wagerha to vo feeling ki han mai sach mai ja raha hun 🥹😭
+
+Aur subah subah niklne se pahle bahen ka chehra dekhna vo khush thi bahut jyada mere liye aur thodi chintit bhi sath mai usne pyari si muskan ke sath bye kara, aur fir papa ko vo metro tak leave karna, aur fir mereko bolna ki ache se jaiyo call karta rahio 🥹😭
+That feeling at 6am approx 🥹🫶
+
+aur ek gaana sunkar " Pyar Tera De Asar ", because I listened this song many times at 3 am in loop, bcoz my all sleep was lost 😭😭😭
+
+And next day in hotel I woke up early like 7:30 something, i don't know how 🫶🫶😭 kyonki gifts ka mind mai tha 🫠 aur excitement peak pe thi 😭🫶
+
+Un dino ko yaad karna ab meri roj ki habit ban chuki hai 😭🫶
+
+Aur ab mai har roj baar baar un dino ko sochakr ki khush rahta hun , mujhe nahi lag raha ki ab mujhe depression hogi kabhi ya fir kisi cheej ka stress ya koi dukh, 
+Bs vo mere dosto ka phone ka chori hona thoda bhari pad gaya tha bs 🥲 baki to theek hi hai 
+
+Ab to Meri back bhi aajaye, ya fir kuch bura ho jaye ab to uska bhi gum nahi hoga, bs mai ye yaad karke shant ho jaunga ki mai tumse mil rakha hun atleast, mujhe pata hai thoda cringe hai par mai sach mai aisa hi sochta hun 🫠
+
+Bs thode Bahut regret hain, mai kitna bhondhu hun bolta hun apne aap ko ki mai baat kar lunga mai to extrovert hun par Sach mai , mai to bahut bada bhondhu hun , kitna acha topic tha jo maine tumhe train ki galat timing dekhi thi maine uske bare mai bataya, usko mai tumhe vn record kar ke bhej raha hun hotel pe aake batao 🥀😭😭😭, kitna pagal hun ye tumhe mai next day offline bhi to Bata sakta tha kitna acha topic tha baat karne ke liye par kuch samajh hi nahi aaya 😭
+
+Haan aur tum to bondhu ho hi puchku, matlab tumhari to galti nahi hai i know 🥹, Varna agar tum thode se extrovert hote to tum mujhse aur baatein kar sakte the aur bolte ki gaana sunao live jo record karke bheje the hotel se aisa kuch 😭, aur mai khud bhi bol sakta tha ki mai gaana sunau kya, ye bolke ki batana meri real voice achi hai ya recorded aisa kuch bol deta par kuch dimag mai nahi aaya 😭🥹🥀
+
+Sach mai yaar us time mujhe kuch feel nhi ho raha tha sach mai yaar kaise bataun abhi jab jab sochta hun to bs yahi lagta hai ki sach mai yaar kuch bhi feel nhi ho raha tha wahan par , jab mai loutne laga na tab heartbreak thodi tez hui aur man ko bilkul acha nhi lag raha tha , bs yahi soch raha tha ki mai itni jaldi vapas kyu ja raha hun kash aaj mai fir se hotel rukta vaise bhi baarish ho rahi thi bilkul bhi man nhi kar raha tha acha nhi lag raha tha bahut jyada hi bura lag raha tha ,mere se phone bhi nhi chalaya gaya train mai gane sunne ka try kiya par man hi nhi kar raha tha bs vo 2 din rewind ho rahe the train mai ab sab kuch pahle din se sari cheeje yaad aa rahi Thi ki kaise mai howrah bridge pahuncha us time ki feeling fir hotel fir tumse milna sab kuch rewind ho raha tha 😔🥹ab jake feel ho Raha tha sab kuch 🥹🥹 bahut bekar feeling thi mai aadha mar chuka tha us time bs mai normal act kar raha tha par tha nahi bilkul bhi 🥹🥹 abhi likhte hue bhi wahi scene pura yaad aa raha hai aur dukh ho raha hai abhi bhi 🥺🥹 , kaise mehsoos karaun tumhe kya guzri thi mere pe mai hi janta hun 😔🥹
+
+Aur abhi to bahut sari batein nahi batayi tumhe ye to kuch bhi nahi hai 🥲,kabhi baad mai bataunga aur mai puri kitab likh dun in two days ke based pe matlab minimum 25-30 pages aaram se kyonki mujhe har ek second ka pata hai jo maine vahan bitaya hai 😭🤧🫠
+
+Chii yar, mai kolkata ka kyun nahi hun 😭😭 ya fir jharkhand, bihar ya north east ka hota kitna pass padta wahan se 😭😭fir to kuch aur hi baat hoti 🫠
+
+Aur na hi ameer hun, jo flight se aajata 😔😭, agar ameer hota to bhi kuch alag baat hoti 😭🫶
+
+Padhna padega yar ab 😭🫠
+
+Sach mai yar kitni achi kismat hai tum meri dost ho 🫶😌
+
+Aur haan agli baar jab hum milenge to tab sab kuch acha hoga, maine bahut Kuch soch rakha hai ,tumhe pasand aayega aur acha bhi lagega 🫶☺️`;
+</script><script>
+/* BIRTHDAY-INTEGRATION (additions only, original code untouched):
+   1) realistic page-curl turn (corner-peel on hover, drag to turn, click to turn, fold + spine shadows)
+   2) closed cover page   3) reports "The End"   4) forwards wheel/vertical swipe to the parent   5) hands petals to the parent */
+(function(){
+function P(m){try{parent.postMessage(Object.assign({source:'birthday-flipbook'},m),'*')}catch(_){}}
+addEventListener('wheel',function(e){P({type:'scroll',dy:e.deltaY})},{passive:true});
+var sx,sy,ly;addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=ly=t.clientY},{passive:true});
+addEventListener('touchmove',function(e){var t=e.touches[0];if(Math.abs(t.clientY-sy)>12&&Math.abs(t.clientY-sy)>Math.abs(t.clientX-sx))P({type:'scroll',dy:ly-t.clientY});ly=t.clientY},{passive:true});
+var reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- styles ---------- */
+var st=document.createElement('style');st.textContent=`
+#stage{position:relative}
+#book{touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 1px 0 #d9d2c3,0 3px 0 #ece6d9,0 5px 0 #d9d2c3,0 24px 50px #0007}
+#book.grab{cursor:grabbing}
+.sp{position:absolute;left:46%;width:8%;top:0;bottom:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(0,0,0,.12) 38%,rgba(0,0,0,.3) 50%,rgba(0,0,0,.12) 62%,transparent)}
+#tl{position:absolute;inset:0;overflow:visible;clip-path:inset(0 0 -18% 0);border-radius:8px;pointer-events:none;z-index:3}
+#flw{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;filter:drop-shadow(0 0 7px rgba(0,0,0,.45));display:none}
+.sh{position:absolute;inset:0;pointer-events:none}
+#cv{position:absolute;left:25%;top:0;width:50%;aspect-ratio:.86;transform-origin:left center;transform-style:preserve-3d;cursor:pointer;z-index:5;container-type:inline-size;border-radius:4px 12px 12px 4px;background:repeating-linear-gradient(90deg,#c8102e 0 6%,#a50d26 6% 12%);box-shadow:0 18px 40px #0007;transition:left .65s cubic-bezier(.22,.7,.25,1),transform .9s cubic-bezier(.45,.05,.25,1);overflow:visible}
+#cv .cvfront{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;overflow:hidden;border-radius:4px 12px 12px 4px}
+#cv .cvfront:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0006 0,transparent 10%,transparent 92%,#0003)}
+#cv .cvback{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;overflow:hidden;border-radius:12px 4px 4px 12px}
+#cv .cvbackpage{position:absolute;inset:0;container-type:inline-size;overflow:hidden}
+#cv .rg{position:absolute;left:3.5%;width:6%;aspect-ratio:1;border-radius:50%;background:#2a0710;box-shadow:inset 0 0 0 2px #999}
+#cv .lab{position:relative;width:70%;background:#fdfcf8;border-radius:6px;padding:7% 6% 8%;text-align:center;transform:rotate(-2deg);box-shadow:0 4px 12px #0005;color:#c8102e}
+#endPrompt{position:absolute;left:50%;top:0;width:50%;aspect-ratio:.86;display:grid;place-items:center;padding:8%;color:#ffe5ea;text-align:center;font:700 clamp(16px,2.4vw,26px)/1.6 'Playfair Display',serif;letter-spacing:.08em;text-shadow:0 2px 12px #560d24;white-space:pre-line;opacity:0;animation:endPromptIn 1.4s cubic-bezier(.22,.7,.25,1) forwards;pointer-events:none}
+@keyframes endPromptIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+#cv:hover{transform:rotateY(-12deg)}#cv:focus-visible{outline:3px solid #fff}`;
+document.head.appendChild(st);
+st.textContent+='#cv .lab svg{display:none}';
+st.textContent+='.em{line-height:0;font-size:.85em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}'
++'#bc .blab{position:absolute;left:11%;right:13%;top:50%;transform:translateY(-50%) rotate(-2deg);padding:8cqw 4cqw;background:#fdfcf8;border-radius:6px;box-shadow:0 4px 12px #0005;text-align:center;color:#111}'
++'#bc .b1{font:400 12cqw/1.2 "Great Vibes",cursive}'
++'#bc .b2{margin-top:4cqw;font:800 4.6cqw/1.4 "Playfair Display",serif;letter-spacing:.03em;text-transform:uppercase}';
+st.textContent+='#bc{position:absolute;left:50%;top:0;width:50%;aspect-ratio:.86;z-index:8;cursor:pointer;transform-origin:left center;transform-style:preserve-3d;transition:left .65s cubic-bezier(.22,.7,.25,1),transform .9s cubic-bezier(.45,.05,.25,1)}'
++'#bc .bcin,#bc .bcout{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}'
++'#bc .bcin{container-type:inline-size;border-radius:0 8px 8px 0}'
++'#bc .bcout{transform:rotateY(180deg);container-type:inline-size;border-radius:12px 4px 4px 12px;background:linear-gradient(270deg,#0006 0,transparent 10%,transparent 92%,#0003),repeating-linear-gradient(90deg,#c8102e 0 6%,#a50d26 6% 12%);box-shadow:0 18px 40px #0007}'
++'#bc .rg{position:absolute;right:3.5%;width:6%;aspect-ratio:1;border-radius:50%;background:#2a0710;box-shadow:inset 0 0 0 2px #999}';
+
+/* ---------- lined message pages ---------- */
+/* emojis get their own box with zero line-height, so a tall emoji can never push a line off its rule */
+var EMOJI=/\p{Regional_Indicator}{2}|[0-9#*]\uFE0F?\u20E3|\p{Extended_Pictographic}[\uFE0F\p{Emoji_Modifier}\u{E0020}-\u{E007F}]*(?:\u200D\p{Extended_Pictographic}[\uFE0F\p{Emoji_Modifier}]*)*/gu;
+function fmt(text){return text.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}).replace(EMOJI,'<span class="em">$&</span>')}
+function letterPage(text){return '<div class="letter-page"><div class="letter-content">'+fmt(text)+'</div></div>'}
+
+/* split the one long message into pages by measuring what really fits */
+function paginate(){
+  var W=parseFloat(getComputedStyle(bk).width)/2,H=parseFloat(getComputedStyle(bk).height);
+  var box=document.createElement('div');box.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;container-type:inline-size;width:'+W+'px';
+  box.innerHTML=letterPage('x');document.body.appendChild(box);
+  var page=box.firstChild,txt=page.firstChild;page.style.position='static';
+  var lh=parseFloat(getComputedStyle(page).lineHeight);
+  var lines=Math.max(1,Math.floor(H/lh)-1); /* -1 = the blank first line */
+  var max=(lines+1)*lh+1;
+  var words=(window.FLIPBOOK_MESSAGE||'').replace(/\r/g,'').trim().match(/\s*\S+/g)||[],pages=[],i=0;
+  words=[].concat.apply([],words.map(function(w){
+    if(w.length<40||!window.Intl||!Intl.Segmenter)return [w];
+    var g=Array.from(new Intl.Segmenter().segment(w),function(x){return x.segment}),out=[];
+    while(g.length)out.push(g.splice(0,20).join(''));return out}));
+  while(i<words.length){
+    var lo=1,hi=words.length-i;
+    while(lo<hi){var mid=Math.ceil((lo+hi)/2);txt.innerHTML=fmt(words.slice(i,i+mid).join('').replace(/^\s+/,''));
+      if(page.scrollHeight<=max)lo=mid;else hi=mid-1}
+    pages.push(words.slice(i,i+lo).join('').replace(/^\s+/,''));i+=lo}
+  box.remove();
+  var empty=!pages.length;if(empty)pages.push('');
+  while(pages.length<2||pages.length%2)pages.push('\u00a0');
+  return Array.from({length:pages.length/2},function(_,k){return [letterPage(pages[k*2]),letterPage(pages[k*2+1])]});
+}
+var S=paginate();
+var last=S.length-1,ci=0,covered=true,opening=false;
+
+/* ---------- geometry ---------- */
+function clip(poly,M,n,side){var out=[];for(var i=0;i<poly.length;i++){var a=poly[i],b=poly[(i+1)%poly.length];
+  var da=side*((a[0]-M[0])*n[0]+(a[1]-M[1])*n[1]),db=side*((b[0]-M[0])*n[0]+(b[1]-M[1])*n[1]);
+  if(da>=0)out.push(a);if((da>=0)!==(db>=0)){var t=da/(da-db);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return out}
+function reflect(n,M){var k=n[0]*M[0]+n[1]*M[1];return [1-2*n[0]*n[0],-2*n[0]*n[1],-2*n[0]*n[1],1-2*n[1]*n[1],2*k*n[0],2*k*n[1]]}
+function grad(u,M,pw,ph,stops){var mx=M[0]-pw,my=M[1],L=Math.abs(pw*u[0])+Math.abs(ph*u[1]);
+  var t0=((mx-pw/2)*u[0]+(my-ph/2)*u[1])/L+.5,ang=Math.atan2(u[0],-u[1])*180/Math.PI;
+  return 'linear-gradient('+ang+'deg,'+stops.map(function(s){return s[1]+' '+((t0+s[0]/L)*100)+'%'}).join(',')+')'}
+window.__geo={clip:clip,reflect:reflect};
+
+/* ---------- static drawing ---------- */
+function pg(h,side){return '<div class="half '+side+'">'+h+'</div>'}
+function setStatic(l,r){bk.className='';bk.innerHTML=pg(S[l][0],'L')+pg(S[r][1],'R')+'<i class="sp"></i><div id="tl"></div>'}
+function label(){}
+function idle(){setStatic(ci,ci);label()}
+
+/* ---------- page turn ---------- */
+var turn=null,raf=0,start=null;
+function begin(dir,cy){
+  if(turn||covered)return false;var n0=ci+dir;if(n0<0||n0>last)return false;
+  var W=bk.clientWidth,H=bk.clientHeight,next=dir>0;
+  setStatic(next?ci:ci-1,next?ci+1:ci);
+  var tl=bk.querySelector('#tl');if(!next)tl.style.transform='scaleX(-1)';
+  var rem=next?S[ci][1]:'<div style="position:absolute;inset:0;transform:scaleX(-1)">'+S[ci][0]+'</div>';
+  var back=next?S[ci+1][0]:S[ci-1][1];
+  tl.innerHTML='<div class="half R" id="rem">'+rem+'<i class="sh"></i></div><div id="flw"><div class="half R" id="fl"><div style="position:absolute;inset:0;transform:scaleX(-1)">'+back+'</div><i class="sh"></i></div></div>';
+  turn={dir:dir,cy:cy,W:W,H:H,P:[W,cy],target:[W,cy],mode:'hover',rem:tl.querySelector('#rem'),flw:tl.querySelector('#flw'),fl:tl.querySelector('#fl')};
+  turn.remSh=turn.rem.querySelector('.sh');turn.flSh=turn.fl.querySelector('.sh');
+  loop();return true}
+function clampP(p,t){var W=t.W,S0=[W/2,t.cy],r=W/2,vx=p[0]-S0[0],vy=p[1]-S0[1],d=Math.hypot(vx,vy);
+  if(d>r){vx*=r/d;vy*=r/d}return [S0[0]+vx,Math.min(t.H*1.05,Math.max(-t.H*.05,S0[1]+vy))]}
+function render(t){
+  var W=t.W,H=t.H,w=W/2,C=[W,t.cy],P=t.P,dx=P[0]-C[0],dy=P[1]-C[1],len=Math.hypot(dx,dy);
+  if(len<1.5){t.rem.style.clipPath='none';t.flw.style.display='none';t.remSh.style.background='none';return}
+  var n=[dx/len,dy/len],M=[(C[0]+P[0])/2,(C[1]+P[1])/2],rect=[[w,0],[W,0],[W,H],[w,H]];
+  function path(poly){return poly.length<3?'polygon(0 0,0 0,0 0)':'polygon('+poly.map(function(p){return (p[0]-w)+'px '+p[1]+'px'}).join(',')+')'}
+  t.rem.style.clipPath=path(clip(rect,M,n,1));
+  t.flw.style.display='block';t.flw.style.transform='matrix('+reflect(n,M).join(',')+')';
+  t.fl.style.clipPath=path(clip(rect,M,n,-1));
+  t.remSh.style.background=grad(n,M,w,H,[[0,'rgba(0,0,0,.30)'],[48,'rgba(0,0,0,0)']]);
+  t.flSh.style.background=grad([-n[0],-n[1]],M,w,H,[[0,'rgba(0,0,0,.38)'],[22,'rgba(255,255,255,.16)'],[95,'rgba(0,0,0,0)']]);
+}
+function loop(){if(!raf)raf=requestAnimationFrame(tick)}
+function tick(now){raf=0;var t=turn;if(!t)return;
+  if(t.mode==='anim'){
+    var u=Math.min(1,(now-t.t0)/t.dur),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    var x=t.from[0]+(t.to[0]-t.from[0])*e,y=t.from[1]+(t.to[1]-t.from[1])*e;
+    if(t.complete)y+=(t.cy===0?1:-1)*Math.sin(Math.PI*e)*t.H*.2;
+    t.P=clampP([x,y],t);render(t);if(u>=1){finish(t);return}
+  }else{
+    var k=t.mode==='drag'?.5:.22;t.P=[t.P[0]+(t.target[0]-t.P[0])*k,t.P[1]+(t.target[1]-t.P[1])*k];render(t);
+    if(t.mode==='hover'&&t.target[0]===t.W&&Math.hypot(t.P[0]-t.W,t.P[1]-t.cy)<1.5){kill();return}
+  }
+  loop()}
+function kill(){if(raf)cancelAnimationFrame(raf);raf=0;turn=null;idle()}
+/* ---------- back cover: closes after the last spread ---------- */
+var bc=null,ended=false;
+function closeBack(){
+  if(ended||opening||covered)return;if(turn)kill();opening=true;ended=true;
+  bc=document.createElement('div');bc.id='bc';bc.tabIndex=0;bc.setAttribute('role','button');bc.setAttribute('aria-label','Reopen the book');
+  bc.innerHTML='<div class="bcin">'+S[last][1]+'</div><div class="bcout"><i class="rg" style="top:18%"></i><i class="rg" style="top:48%"></i><i class="rg" style="top:78%"></i><div class="blab"><div class="b1">Thank you for everything, dear</div><div class="b2">Stay blessed always\u00a0\u2665</div></div></div>';
+  bc.onclick=openBack;bc.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openBack()}};
+  document.getElementById('stage').appendChild(bc);
+  bk.querySelector('.half.R').style.visibility='hidden';bk.querySelector('.sp').style.display='none';bk.style.boxShadow='none';
+  bc.offsetWidth;bc.style.transform='rotateY(-180deg)';
+  setTimeout(function(){bk.style.visibility='hidden';cv.style.visibility='hidden';bc.style.left='75%';
+    setTimeout(function(){opening=false;P({type:'end'})},660)},920)}
+function openBack(){
+  if(!ended||opening)return;opening=true;bc.style.left='50%';
+  setTimeout(function(){
+    idle();bk.style.visibility='visible';cv.style.visibility='';bk.querySelector('.half.R').style.visibility='hidden';bk.querySelector('.sp').style.display='none';
+    bc.style.transform='rotateY(0deg)';
+    setTimeout(function(){bc.remove();bc=null;bk.style.boxShadow='';idle();opening=false;ended=false},920)},660)}
+function finish(t){if(raf)cancelAnimationFrame(raf);raf=0;turn=null;if(t.complete){ci+=t.dir}idle()}
+function animate(complete){var t=turn;t.mode='anim';t.complete=complete;t.from=t.P.slice();t.to=complete?[0,t.cy]:[t.W,t.cy];t.t0=performance.now();
+  t.dur=reduceM?1:(complete?760:420);loop()}
+
+/* ---------- pointer: hover peel, drag, click ---------- */
+function pos(e){var r=bk.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top,r.width,r.height]}
+function world(x,y,W,dir){return dir>0?[x,y]:[W-x,y]}
+function corner(x,y,W,H){var zs=Math.min(.2*W,.42*H),best=null;
+  [[1,W],[-1,0]].forEach(function(s){[0,H].forEach(function(cy){var d=Math.hypot(x-s[1],y-cy);if(d<zs&&(!best||d<best.d))best={dir:s[0],cy:cy,d:d,zs:zs}})});
+  if(best&&((best.dir>0&&ci>=last)||(best.dir<0&&ci<=0)))return null;return best}
+bk.addEventListener('pointermove',function(e){
+  if(covered||opening||ended||(turn&&turn.mode==='anim'))return;var p=pos(e),W=p[2],H=p[3];
+  if(start){var dd=Math.hypot(p[0]-start.x,p[1]-start.y);
+    if(!start.moved&&dd>6){start.moved=true;bk.classList.add('grab');
+      if(turn&&turn.dir!==start.dir)kill();if(!turn&&!begin(start.dir,start.cy)){start=null;return}turn.mode='drag'}
+    if(start.moved&&turn)turn.target=clampP(world(p[0],p[1],W,start.dir),turn);return}
+  if(e.pointerType==='touch')return;
+  var c=corner(p[0],p[1],W,H);
+  if(c){if(!turn)begin(c.dir,c.cy);
+    if(turn&&turn.mode==='hover'&&turn.dir===c.dir&&turn.cy===c.cy){var a=(1-c.d/c.zs)*c.zs*.62+8,s=turn.cy===turn.H?-1:1,m=Math.hypot(1,.85);
+      turn.target=[turn.W-a/m,turn.cy+s*a*.85/m]}else if(turn&&turn.mode==='hover')turn.target=[turn.W,turn.cy]}
+  else if(turn&&turn.mode==='hover')turn.target=[turn.W,turn.cy]});
+bk.addEventListener('pointerleave',function(e){if(!turn)return;if(turn.mode==='hover'){turn.target=[turn.W,turn.cy];return}if(turn.mode==='drag'&&e.buttons===0){start=null;bk.classList.remove('grab');animate(false)}});
+bk.addEventListener('pointerdown',function(e){
+  if(covered||opening||ended||(turn&&turn.mode==='anim'))return;var p=pos(e),W=p[2],H=p[3],dir=p[0]>W/2?1:-1;
+  if(dir>0&&ci>=last){closeBack();return}if(dir<0&&ci<=0){if(ci===0)closeCover();return}
+  start={x:p[0],y:p[1],dir:dir,cy:p[1]<H/2?0:H,moved:false};
+  if(turn&&turn.mode==='hover'&&turn.dir===dir){start.cy=turn.cy}
+  try{bk.setPointerCapture(e.pointerId)}catch(_){}});
+function up(){if(!start)return;var s=start;start=null;bk.classList.remove('grab');
+  if(!s.moved){if(turn&&turn.dir!==s.dir)kill();if(!turn&&!begin(s.dir,s.cy))return;animate(true);return}
+  if(!turn)return;animate(turn.P[0]<turn.W*.64)}
+addEventListener('pointerup',up);addEventListener('pointercancel',function(){if(start){start=null;bk.classList.remove('grab');if(turn)animate(false)}});
+bk.addEventListener('dragstart',function(e){e.preventDefault()});
+
+/* ---------- cover ---------- */
+var COVER={num:'',line1:'',line2:'',hint:''};
+var cv=document.createElement('div');cv.id='cv';cv.tabIndex=0;cv.setAttribute('role','button');cv.setAttribute('aria-label','Open the book');
+cv.innerHTML=`<div class="cvfront"><i class="rg" style="top:18%"></i><i class="rg" style="top:48%"></i><i class="rg" style="top:78%"></i><div class="lab"><div style="font:400 34cqw/1 Anton,Impact,sans-serif">${COVER.num}</div><div style="font:italic 800 8.5cqw/1.2 Playfair Display,serif;color:#222">${COVER.line1}</div><div style="font:400 17cqw/1.1 Great Vibes,cursive">${COVER.line2}</div><div style="width:13cqw;margin:5% auto 0"><svg viewBox="0 0 24 24" width="100%"><path d="M12 21C5 15 2 11 2 7.5A5 5 0 0 1 12 6a5 5 0 0 1 10 1.5C22 11 19 15 12 21z" fill="#c8102e"/></svg></div></div><div style="position:absolute;bottom:4%;left:0;right:0;text-align:center;color:#ffe5ea;font:3.6cqw Special Elite,monospace">${COVER.hint}</div></div><div class="cvback"><div class="cvbackpage">${S[0][0]}</div></div>`;
+document.getElementById('stage').appendChild(cv);
+bk.style.visibility='hidden';idle();
+/* while the cover is moving, only the right page may show: no left page, no page-stack shadow */
+function halfOpen(on){var l=bk.querySelector('.half.L'),sp=bk.querySelector('.sp');
+  if(l)l.style.visibility=on?'hidden':'';if(sp)sp.style.display=on?'none':'';bk.style.boxShadow=on?'none':''}
+function openCover(){
+  if(!covered||opening)return;opening=true;cv.style.pointerEvents='none';
+  bk.style.visibility='hidden';cv.style.left='50%';              /* 1) slide, nothing behind */
+  setTimeout(function(){
+    halfOpen(true);bk.style.visibility='visible';cv.style.transform='rotateY(-180deg)';  /* 2) flip */
+    setTimeout(function(){halfOpen(false);bk.style.zIndex='6';opening=false;covered=false},920)},660)}
+function closeCover(){
+  if(covered||opening)return;if(turn)kill();opening=true;
+  halfOpen(true);cv.style.zIndex='7';cv.style.transform='rotateY(0deg)';   /* 1) flip shut */
+  setTimeout(function(){
+    bk.style.visibility='hidden';bk.style.zIndex='';cv.style.left='25%';   /* 2) then slide, alone */
+    setTimeout(function(){opening=false;covered=true;cv.style.zIndex='5';cv.style.pointerEvents='auto'},660)},920)}
+cv.onclick=openCover;cv.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openCover()}};
+
+/* ---------- re-split when the font arrives or the screen size changes ---------- */
+var rt;
+function repaginate(){
+  if(opening||turn||start){rt=setTimeout(repaginate,300);return}
+  var oldLast=last,ratio=oldLast?ci/oldLast:0;
+  S=paginate();last=S.length-1;ci=ended?last:Math.min(last,Math.round(ratio*last));
+  idle();cv.querySelector('.cvbackpage').innerHTML=S[0][0];
+  if(ended)bc.querySelector('.bcin').innerHTML=S[last][1];
+}
+if(document.fonts)document.fonts.load("500 20px Caveat").then(repaginate,function(){});
+var size=innerWidth+'x'+innerHeight;
+addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var s=innerWidth+'x'+innerHeight;if(s!==size){size=s;repaginate()}},250)});
+
+/* ---------- buttons / keyboard (the original handlers call mv) ---------- */
+mv=function(d){
+  if(opening)return;
+  if(ended){if(d<0)openBack();return}
+  if(d>0&&!covered&&ci===last){closeBack();return}
+  if(covered){if(d>0)openCover();return}
+  if(turn&&turn.mode==='anim')return;if(turn)kill();
+  if(ci===0&&d<0){closeCover();return}
+  var n=ci+d;if(n<0||n>last)return;
+  if(reduceM){ci=n;idle();return}
+  if(begin(d,bk.clientHeight))animate(true)};
+})();
+</script><script>(function(){
+/* ===== EDIT THESE ===== */
+var PASSCODE='harshu';          /* letters only, any length, capitals don't matter */
+var TITLE_TOP='Happy', TITLE_BOTTOM='NEW YEAR';
+var COMPLIMENTS=[               /* shown in this order, one per wrong try, then it loops */
+  " wrong password 🤨, listen this is for my special person 🪷, Don't Try If You are not that person",
+  " You Again 😾, Are you spy bandariya 🤨"
+];
+/* ====================== */
+var cv=document.getElementById('cv');if(!cv)return;
+var locked=true,box=null,typed='',busy=false,prev=-1;
+function padlock(){return '<svg viewBox="0 0 64 80" width="100%" aria-hidden="true"><path class="sk" d="M18 40V22a14 14 0 0 1 28 0v18" fill="none" stroke="#d9d9de" stroke-width="7" stroke-linecap="round"/><rect x="6" y="34" width="52" height="42" rx="10" fill="#e6b54a" stroke="#8a6318" stroke-width="2.5"/><rect x="11" y="39" width="42" height="7" rx="3.5" fill="#fff" opacity=".35"/><circle cx="32" cy="54" r="6" fill="#4a300a"/><path d="M29 56h6l2 11H27z" fill="#4a300a"/></svg>'}
+
+var css=document.createElement('style');css.textContent=`
+#cv .lab{width:82%;margin-bottom:26cqw;padding:5% 3% 7%;color:#111}
+#cv .t1{font:400 22cqw/1.05 'Great Vibes',cursive}
+#cv .t2{font:800 10.5cqw/1.15 'Playfair Display',serif;letter-spacing:.1em;white-space:nowrap}
+#hang{position:absolute;left:50%;top:63%;width:20cqw;margin-left:-10cqw;border:0;padding:0;background:none;cursor:pointer;transform-origin:50% 8%;animation:swing 3s ease-in-out infinite;filter:drop-shadow(0 6px 5px #0007)}
+@keyframes swing{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+#lk{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;overflow:auto;background:rgba(45,6,18,0);transition:background .5s;color:#fff;font-family:'Playfair Display',serif;text-align:center;outline:0}
+#lk.on{background:rgba(45,6,18,.86)}
+#lk .in{margin:auto;padding:16px;width:min(96vw,440px);box-sizing:border-box;padding-inline:4px}
+#lk .big{width:110px;margin:0 auto}#lk .sk{transition:transform .5s}#lk.open .sk{transform:translateY(-12px)}
+#lk .rest{opacity:0;transform:translateY(12px);transition:opacity .45s .35s,transform .45s .35s}#lk.on .rest{opacity:1;transform:none}
+#lk .dots{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;min-height:17px;margin:14px 0}
+#lk .dots i{width:13px;height:13px;border-radius:50%;border:2px solid #ffd9e2}#lk .dots i.f{background:#ffd9e2}
+#lk .dots.no{animation:no .4s}@keyframes no{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#lk .msg{min-height:3em;font:italic 500 15px/1.5 'Playfair Display',serif;color:#ffd9e2}
+#lk .pad{display:flex;flex-direction:column;gap:8px}#lk .row{display:flex;justify-content:center;gap:5px}
+#lk .row button{flex:1;max-width:36px;min-width:0;height:46px;padding:0;border-radius:8px;border:1px solid #ffffff55;background:#ffffff14;color:#fff;font:700 17px 'Playfair Display',serif;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
+#lk .go{margin-top:14px;padding:11px 38px;border:0;border-radius:30px;background:#ffd9e2;color:#6e1226;font:800 16px 'Playfair Display',serif;cursor:pointer}
+#lk .row button:active{background:#ffffff40}
+#lk .x{height:44px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff14;color:#fff;cursor:pointer}
+#lk .x{position:absolute;top:12px;right:14px;width:44px;height:44px}
+@media(max-height:520px){#lk .big{width:56px}#lk .row button{height:36px}#lk .pad{gap:5px}#lk .dots{margin:8px 0}}
+.spark{position:fixed;left:50%;top:50%;z-index:45;pointer-events:none;font-size:22px}`;
+document.head.appendChild(css);
+
+cv.querySelector('.lab').innerHTML='<div class="t1"></div><div class="t2"></div>';
+cv.querySelector('.t1').textContent=TITLE_TOP;cv.querySelector('.t2').textContent=TITLE_BOTTOM;
+var hang=document.createElement('div');hang.id='hang';hang.innerHTML=padlock();cv.querySelector('.cvfront').appendChild(hang);
+cv.setAttribute('aria-label','Locked book. Enter the passcode to open');
+
+var openBook=cv.onclick,keyBook=cv.onkeydown,move=mv;
+cv.onclick=function(){locked?show():openBook()};
+cv.onkeydown=function(e){if(!locked)return keyBook(e);if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}};
+mv=function(d){if(locked){if(d>0)show();return}move(d)};
+
+function show(){
+  if(box)return;typed='';busy=false;
+  var from=hang.getBoundingClientRect();
+  box=document.createElement('div');box.id='lk';box.tabIndex=-1;box.setAttribute('role','dialog');box.setAttribute('aria-label','Enter passcode');
+  box.innerHTML='<button class="x" aria-label="Close">✕</button><div class="in"><div class="big">'+padlock()+'</div><div class="rest"><div class="dots"></div><div class="msg" aria-live="polite">Enter Your Name 🫪</div><div class="pad">'+['qwertyuiop','asdfghjkl','zxcvbnm⌫'].map(function(row){return '<div class="row">'+row.split('').map(function(k){return '<button data-k="'+k+'" aria-label="'+(k==='⌫'?'Delete':k)+'">'+k+'</button>'}).join('')+'</div>'}).join('')+'</div><button class="go" data-k="↵">Unlock</button></div></div>';
+  document.body.appendChild(box);hang.style.visibility='hidden';
+  /* grow smoothly from the little lock to the big one */
+  var big=box.querySelector('.big'),to=big.getBoundingClientRect();
+  if(big.animate)big.animate([{transform:'translate('+(from.left+from.width/2-to.left-to.width/2)+'px,'+(from.top+from.height/2-to.top-to.height/2)+'px) scale('+from.width/to.width+')'},{transform:'none'}],{duration:650,easing:'cubic-bezier(.22,.8,.25,1)'});
+  box.offsetWidth;box.classList.add('on');box.focus();
+  box.onclick=function(e){var b=e.target.closest('button');if(!b)return;b.classList.contains('x')?hide():press(b.getAttribute('data-k'))};
+}
+function hide(){var b=box;if(!b)return;box=null;b.classList.remove('on');b.style.pointerEvents='none';setTimeout(function(){b.remove();hang.style.visibility=''},450)}
+function dots(){box.querySelector('.dots').innerHTML='<i class="f"></i>'.repeat(typed.length)}
+function press(k){
+  if(!box||busy)return;
+  if(k!=='↵'){if(k==='⌫')typed=typed.slice(0,-1);else if(typed.length<30)typed+=k;dots();return}
+  if(!typed)return;
+  busy=true;
+  setTimeout(function(){if(!box)return;typed===PASSCODE.toLowerCase()?unlock():wrong()},200);
+}
+function wrong(){
+  prev=(prev+1)%COMPLIMENTS.length;
+  box.querySelector('.msg').textContent=COMPLIMENTS[prev];
+  /* shake the lock, dots and keyboard together, then clear the letters */
+  var cur=box,panel=box.querySelector('.in');
+  if(panel.animate)panel.animate([0,-18,16,-13,10,-6,3,0].map(function(x){return {transform:'translateX('+x+'px)'}}),{duration:550});
+  if(navigator.vibrate)navigator.vibrate(150);
+  setTimeout(function(){if(box!==cur)return;typed='';dots();busy=false},550);
+}
+function unlock(){
+  locked=false;box.classList.add('open');box.querySelector('.msg').textContent='You Got It Paglu 🤓🫶';
+  setTimeout(function(){hide();hang.remove();cv.setAttribute('aria-label','Open the book');burst();setTimeout(openBook,450)},800);
+}
+function burst(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(var n=0;n<36;n++){(function(n){var s=document.createElement('span');s.className='spark';s.textContent=['✨','🎉','💖','⭐'][n%4];document.body.appendChild(s);
+    var a=n/36*Math.PI*2,r=120+Math.random()*220;
+    s.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) scale(1.2)',opacity:0}],{duration:1400,easing:'cubic-bezier(.15,.7,.3,1)'}).onfinish=function(){s.remove()}})(n)}
+}
+addEventListener('keydown',function(e){
+  if(!box)return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^[a-z]$/i.test(e.key))press(e.key.toLowerCase());else if(e.key==='Backspace')press('⌫');else if(e.key==='Enter'){if(e.target.classList.contains('x'))return;press('↵')}else if(e.key==='Escape')hide();else if(e.key.indexOf('Arrow')!==0)return;
+  e.preventDefault();e.stopImmediatePropagation();
+},true);
+})();
+</script>
+<script>
+(function(){
+/* ===== EDIT THESE ===== */
+var BGM_FILE='public/I_ll Be Waiting For You Sita (Background Score)(MP3_320K).mp3';   /* path to your audio, seen from the HTML file */
+var BGM_VOLUME=0.6;              /* 0 to 1 */
+var NOTICE='🔊 Turn your volume up';
+/* ====================== */
+var music=new Audio(BGM_FILE);music.loop=true;music.preload='auto';music.volume=BGM_VOLUME;
+var events=['pointerup','touchend','click','keydown'];
+function stopWaiting(){events.forEach(function(n){removeEventListener(n,play,true)})}
+function play(){var p=music.play();if(p)p.then(stopWaiting,function(){})}
+/* browsers usually block sound until the first tap or key press, so try now and again then */
+events.forEach(function(n){addEventListener(n,play,true)});
+play();
+
+var note=document.createElement('div');note.textContent=NOTICE;note.setAttribute('role','status');
+note.style.cssText='position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 18px);transform:translateX(-50%);z-index:60;max-width:90vw;box-sizing:border-box;width:max-content;padding:12px 22px;border-radius:30px;background:#fdfcf8;color:#6e1226;font:800 16px "Playfair Display",serif;text-align:center;box-shadow:0 6px 20px #0006;pointer-events:none;transition:opacity .5s';
+document.body.appendChild(note);
+setTimeout(function(){note.style.opacity='0';setTimeout(function(){note.remove()},500)},3000);
+})();
+</script></body></html>
