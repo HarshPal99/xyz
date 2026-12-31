@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/happy-new-year%20(1).html"
+    },
+    {
+      "source": "/public/:path*",
+      "destination": "/hny/public/:path*"
+    }
+  ]
+}
